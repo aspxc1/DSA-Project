@@ -4,15 +4,27 @@
 
 #ifndef DSA_PROJECT_CUSTOMER_H
 #define DSA_PROJECT_CUSTOMER_H
-class Customer {
+
+using namespace std;
+#include <string>
+#include "User.h"
+#include "Product.h"
+#include "Order.h"
+#include "LinkedList.h"
+
+class Customer : public User {
 private:
 
 public:
 
-    string getId();
+    Customer();
 
-    Customer() = default;
+    Customer(const string & id, const string & name, const string & password);
 
-    Customer(const string & id, const string & name, const string & string);
+    bool buyProduct(string id, int qty, LinkedList<Product>& products, LinkedList<Order>& orders);
+
+    bool returnProduct(string orderId, int qty, LinkedList<Product>& products, LinkedList<Order>& orders);
+
+    void displayOrderReceipts(LinkedList<Order>& orders);
 };
 #endif //DSA_PROJECT_CUSTOMER_H
