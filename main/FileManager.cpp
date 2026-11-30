@@ -5,6 +5,11 @@
 
 using namespace std;
 
+LinkedList<Product> FileManager::products;
+LinkedList<Customer> FileManager::customers;
+LinkedList<Order> FileManager::orders;
+LinkedList<Admin> FileManager::admins;
+
 FileManager::FileManager(
     const string& productsFile,
     const string& customersFile,

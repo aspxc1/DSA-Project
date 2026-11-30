@@ -8,23 +8,18 @@
 using namespace std;
 #include <string>
 #include "User.h"
-#include "Product.h"
-#include "Order.h"
-#include "LinkedList.h"
 
 class Customer : public User {
-private:
-
 public:
 
     Customer();
 
     Customer(const string & id, const string & name, const string & password);
 
-    bool buyProduct(string id, int qty, LinkedList<Product>& products, LinkedList<Order>& orders);
+    bool buyProduct(string id, int qty);
 
-    bool returnProduct(string orderId, int qty, LinkedList<Product>& products, LinkedList<Order>& orders);
+    bool returnProduct(string orderId, int qty);
 
-    void displayOrderReceipts(LinkedList<Order>& orders);
+    void displayOrderReceipts();
 };
 #endif //DSA_PROJECT_CUSTOMER_H

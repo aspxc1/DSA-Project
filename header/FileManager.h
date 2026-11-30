@@ -17,10 +17,10 @@ using namespace std;
 class FileManager {
     private:
 
-    LinkedList<Product> products;
-    LinkedList<Customer> customers;
-    LinkedList<Order> orders;
-    LinkedList<Admin> admins;
+    static LinkedList<Product> products;
+    static LinkedList<Customer> customers;
+    static LinkedList<Order> orders;
+    static LinkedList<Admin> admins;
 
     string productsFile;
     string customersFile;
@@ -49,10 +49,10 @@ class FileManager {
     void loadAll();
     void saveAll();
 
-    LinkedList<Product>& getProducts();
-    LinkedList<Customer>& getCustomers();
-    LinkedList<Order>& getOrders();
-    LinkedList<Admin>& getAdmins();
+    static LinkedList<Product>& getProducts();
+    static LinkedList<Customer>& getCustomers();
+    static LinkedList<Order>& getOrders();
+    static LinkedList<Admin>& getAdmins();
 };
 
 #endif //DSA_PROJECT_FILEMANAGER_H

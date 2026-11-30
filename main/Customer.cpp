@@ -1,4 +1,5 @@
 #include "../header/Customer.h"
+#include "../header/FileManager.h"
 #include <iostream>
 using namespace std;
 
@@ -7,16 +8,16 @@ Customer::Customer() : User() {}
 Customer::Customer(const string& id, const string& name, const string& password)
     : User(name, password, id) {}
 
-bool Customer::buyProduct(string id, int qty, LinkedList<Product>& products, LinkedList<Order>& orders) {
+bool Customer::buyProduct(string id, int qty) {
     if (qty <= 0) {
         return false;
     }
 
-    Product* p = products.findById(id);
+    Product* p = FileManager::getProducts().findById(id);
+
     if (p == nullptr) {
         return false;
     }
-
     if (!p->decreaseStock(qty)) {
         return false;
     }
@@ -24,19 +25,21 @@ bool Customer::buyProduct(string id, int qty, LinkedList<Product>& products, Lin
     double original = p->getPrice() * qty;
     double finalPrice = p->getDiscountedPrice() * qty;
 
-    Order order(orders.generateId('O'), getId(), id, qty, original, finalPrice);
+    LinkedList<Order>& orders = FileManager::getOrders();
+    Order order(orders.generateId('O'), getId(), qty, id, original, finalPrice);
     orders.append(order);
 
     order.displayReceipt();
     return true;
 }
 
-bool Customer::returnProduct(string orderId, int qty, LinkedList<Product>& products, LinkedList<Order>& orders) {
+bool Customer::returnProduct(string orderId, int qty) {
     if (qty <= 0) {
         return false;
     }
 
-    Order* o = orders.findById(orderId);
+    Order* o = FileManager::getOrders().findById(orderId);
+
     if (o == nullptr) {
         return false;
     }
@@ -47,7 +50,8 @@ bool Customer::returnProduct(string orderId, int qty, LinkedList<Product>& produ
         return false;
     }
 
-    Product* p = products.findById(o->getProductId());
+    Product* p = FileManager::getProducts().findById(o->getProductId());
+
     if (p != nullptr) {
         p->increaseStock(qty);
     }
@@ -55,9 +59,10 @@ bool Customer::returnProduct(string orderId, int qty, LinkedList<Product>& produ
     return true;
 }
 
-void Customer::displayOrderReceipts(LinkedList<Order>& orders) {
+void Customer::displayOrderReceipts() {
     bool found = false;
-    Node<Order>* curr = orders.getHead();
+    Node<Order>* curr = FileManager::getOrders().getHead();
+
     while (curr != nullptr) {
         if (curr->data.getCustomerId() == getId()) {
             curr->data.displayReceipt();
