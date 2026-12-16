@@ -1,7 +1,6 @@
 
 
 #include "../header/User.h"
-#include "../header/FileManager.h"
 #include "../header/Admin.h"
 #include "../header/FileManager.h"
 #include <iostream>
@@ -78,7 +77,7 @@ bool User::signIn(string name, string pw) {
 }
 
 bool User::registerUser(string name, string pw) {
-	if (name.empty() || pw.empty() || pw.length() < 5) {
+	if (name.empty() || pw.length() < 5 || name.find_first_of(",\r\n") != string::npos || pw.find_first_of(",\r\n") != string::npos){
 		return false;
 	}
 
@@ -124,14 +123,4 @@ void User::displayProducts() {
 		}
 		curr = curr->next;
 	}
-}
-
-template <typename T>
-static bool nameTaken(LinkedList<T>& list, const string& name) {
-	Node<T>* curr = list.getHead();
-	while (curr != nullptr) {
-		if (curr->data.getName() == name) return true;
-		curr = curr->next;
-	}
-	return false;
 }
