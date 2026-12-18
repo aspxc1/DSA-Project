@@ -31,7 +31,6 @@ public:
     void setStock(int stock);
     void setCategory(const string& category);
     void setDiscount(double discount);
-    void setDiscountRate(double discountRate);
 
     bool increaseStock(int qty);
     bool decreaseStock(int qty);

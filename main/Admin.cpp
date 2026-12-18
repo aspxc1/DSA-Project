@@ -6,7 +6,19 @@ using namespace std;
 Admin::Admin() : User() {}
 
 Admin::Admin(const string& id, const string& name, const string& password)
-    : User(id, name, password) {}
+    : User(name, password, id) {}
+
+double Admin::findDiscountByCategory(const string& Category) {
+    LinkedList<Product>& products = FileManager::getProducts();
+    Node<Product> *temp = products.getHead();
+    while (temp != nullptr) {
+        if (temp->data.getCategory() == Category) {
+            return temp->data.getDiscount();
+        }
+        temp = temp->next;
+    }
+    return 0.0;
+}
 
 bool Admin::delProduct(const string& id) {
     if (id.empty()) {
@@ -28,7 +40,7 @@ void Admin::addProduct(const string& name, const double& price, const int& stock
     }
     LinkedList<Product>& products = FileManager::getProducts();
     string newId = products.generateId('P');
-    Product newProduct(newId, name, price, stock, category, 0.0); // Discount Rate is initialized to 0.0
+    Product newProduct(newId, name, price, stock, category, findDiscountByCategory(category)); // Discount Rate is initialized to 0.0 if no existing product shares the category
     products.append(newProduct);
     cout << "Added product ID: " << newId << endl;
 }
@@ -66,6 +78,7 @@ bool Admin::modifyProduct(const string& id, const string& name, const double& pr
     p->setName(name);
     p->setPrice(price);
     p->setStock(stock);
+    p->setDiscount(findDiscountByCategory(category));
     p->setCategory(category);
     cout << "Product updated." << endl;
     return true;
@@ -97,7 +110,7 @@ bool Admin::applyCategoryDiscount(const string& category, double discountRate) {
     int updatedCount = 0;
     while (current != nullptr) {
         if (current->data.getCategory() == category) {
-            current->data.setDiscountRate(discountRate);
+            current->data.setDiscount(discountRate);
             updatedCount++;
         }
         current = current->next;

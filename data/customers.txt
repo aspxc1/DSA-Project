@@ -1,0 +1,3 @@
+C0101,Customer One,pass123
+C0102,Customer Two,pass234
+C0103,Customer Three,pass345

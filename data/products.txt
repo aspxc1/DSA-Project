@@ -1,0 +1,12 @@
+P0101,Rice 1kg,13.00,12,Grains,0.00
+P0102,Milk 1L,16.00,19,Dairy,0.00
+P0103,Cooking oil 1L,19.00,26,Pantry,0.00
+P0104,Sugar 1kg,22.00,9,Pantry,0.00
+P0105,Pasta 500g,25.00,16,Grains,0.00
+P0106,Tea 250g,28.00,23,Beverages,0.10
+P0107,Coffee 200g,31.00,6,Beverages,0.10
+P0108,Tomato sauce,34.00,13,Pantry,0.00
+P0109,Biscuits pack,37.00,20,Snacks,0.00
+P0110,Mineral water 1.5L,40.00,27,Beverages,0.10
+P0111,Flour 1kg,43.00,10,Grains,0.00
+P0112,Cereal box,46.00,17,Snacks,0.00

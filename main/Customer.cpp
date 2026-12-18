@@ -5,7 +5,7 @@ using namespace std;
 
 Customer::Customer() : User() {}
 
-Customer::Customer(const string& id, const string& name, const string& password)
+Customer::Customer (const string& id, const string& name, const string& password)
     : User(name, password, id) {}
 
 bool Customer::buyProduct(string id, int qty) {
@@ -64,7 +64,7 @@ void Customer::displayOrderReceipts() {
     Node<Order>* curr = FileManager::getOrders().getHead();
 
     while (curr != nullptr) {
-        if (curr->data.getCustomerId() == getId()) {
+        if (curr->data.getCustomerId() == getId() && curr->data.getQuantity() > 0) {
             curr->data.displayReceipt();
             found = true;
         }

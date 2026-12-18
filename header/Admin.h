@@ -10,6 +10,7 @@ public:
     Admin();
     Admin(const string& id, const string& name, const string& password);
 
+    double findDiscountByCategory(const string& Category);
     bool delProduct(const string& id);
     void addProduct(const string& name, const double& price, const int& stock, const string& category);
     void lowStockReport(int qty) const;

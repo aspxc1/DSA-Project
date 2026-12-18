@@ -19,7 +19,7 @@ static int readInt(int lowest, int highest) {
             }
         } catch (...) {
         }
-        cout << "Invalid. Enter a whole number between " << lowest << " and " << highest;
+        cout << "Invalid. Enter a whole number between " << lowest << " and " << highest << endl;
     }
 }
 
@@ -34,7 +34,7 @@ static double readDouble(double lowest, double highest) {
             }
         } catch (...) {
         }
-        cout << "Invalid. Enter a number between " << lowest << " and " << highest;
+        cout << "Invalid. Enter a number between " << lowest << " and " << highest << endl;
     }
 }
 
@@ -54,7 +54,7 @@ static string readText() {
         if (!s.empty() && !hasComma(s)) {
             return s;
         }
-        cout << "Invalid. It must not be empty or contain commas.";
+        cout << "Invalid. It must not be empty or contain commas." << endl;
     }
 }
 
@@ -310,7 +310,7 @@ int main() {
 
     while (true) {
         cout << "WELCOME TO OUR SUPERMARKET" << endl;
-        cout << "1. Customer registeration" << endl;
+        cout << "1. Customer registration" << endl;
         cout << "2. Customer sign in" << endl;
         cout << "3. Admin sign in" << endl;
         cout << "0. Exit" << endl;

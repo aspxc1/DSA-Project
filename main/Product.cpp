@@ -57,9 +57,6 @@ void Product::setDiscount(double discount) {
     this->discount = discount;
 }
 
-void Product::setDiscountRate(double discountRate) {
-    this->discount = discountRate;
-}
 
 bool Product::increaseStock(int qty) {
     if (qty <= 0) {
